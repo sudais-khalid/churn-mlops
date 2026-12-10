@@ -1,0 +1,37 @@
+# The same pipeline written for GitLab CI/CD (for comparison only)
+stages:
+  - test
+  - train
+  - build
+
+default:
+  image: python:3.11-slim
+  before_script:
+    - pip install -r requirements.txt
+
+test:
+  stage: test
+  script:
+    - python -m src.make_dataset
+    - pytest -v tests/test_data.py
+
+train:
+  stage: train
+  script:
+    - apt-get update && apt-get install -y git
+    - python -m src.make_dataset
+    - dvc repro
+    - python -m src.check_metrics
+  artifacts:
+    paths:
+      - models/model.pkl
+      - reports/metrics.json
+
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  before_script: []
+  script:
+    - docker build -t churn-api:$CI_COMMIT_SHORT_SHA .

@@ -1,0 +1,37 @@
+stages:
+  validate:
+    cmd: python -m src.validate data/raw/churn.csv
+    deps:
+      - data/raw/churn.csv
+      - contracts/churn_contract.yaml
+      - src/validate.py
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw/churn.csv
+      - reports/validation.json
+      - src/prepare.py
+    params:
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/train.py
+    params:
+      - train
+    outs:
+      - models/model.pkl
+    metrics:
+      - reports/metrics.json:
+          cache: false

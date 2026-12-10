@@ -1,0 +1,13 @@
+.venv/
+.git/
+.dvc/cache/
+__pycache__/
+*.pyc
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+reports/
+feature_repo/data/
+terraform/.terraform/
+terraform/*.tfstate*

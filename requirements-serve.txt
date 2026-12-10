@@ -1,0 +1,7 @@
+# Only what the API needs inside the Docker image.
+# scikit-learn must match the version used for training.
+fastapi==0.165.2
+uvicorn==0.56.0
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0

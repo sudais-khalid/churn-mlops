@@ -1,0 +1,46 @@
+name: ml-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-train-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create the dataset
+        # CI has no access to our DVC remote, so it rebuilds the same data
+        run: python -m src.make_dataset
+
+      - name: Run the pipeline (validate, prepare, train)
+        run: dvc repro
+
+      - name: Quality gate
+        run: python -m src.check_metrics
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Build the Docker image
+        run: docker build --build-arg MODEL_VERSION=${{ github.sha }} -t churn-api:ci .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name api churn-api:ci
+          sleep 8
+          curl --fail http://localhost:8000/health
+          docker rm -f api

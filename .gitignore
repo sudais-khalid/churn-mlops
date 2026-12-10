@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MLflow (local tracking database and artifacts)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Generated files
+reports/drift_report.html
+data/incoming/
+feature_repo/data/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
