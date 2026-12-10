@@ -1,0 +1,7 @@
+{
+  "contract": "churn_customers",
+  "rows": 5000,
+  "checks": 31,
+  "success": true,
+  "failures": []
+}
