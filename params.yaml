@@ -10,7 +10,7 @@ train:
   min_samples_leaf: 5
 
 quality_gate:
-  min_f1: 0.55
+  min_f1: 0.95
 
 mlflow:
   tracking_uri: sqlite:///mlflow.db
